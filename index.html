@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>雯淇｜徐楚雯 & 叶舒淇 专属应援站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", system-ui, sans-serif;
+        }
+        /* 全局黑粉配色 */
+        body {
+            background-color: #0a0a0a;
+            color: #ffd2e0;
+            line-height: 1.7;
+        }
+        header {
+            background: #181818;
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(255,120,160,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+        .nav-box {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .logo {
+            text-align: center;
+            font-size: 26px;
+            color: #ff88aa;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #000;
+            background: #ff799f;
+            padding: 7px 16px;
+            border-radius: 24px;
+            transition: 0.25s ease;
+            font-size: 15px;
+        }
+        .nav-menu a:hover {
+            background: #ff5e8c;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 15px;
+        }
+        .title-h2 {
+            text-align: center;
+            color: #ff88aa;
+            margin: 36px 0 18px;
+            font-size: 22px;
+            border-bottom: 2px solid #ff6e96;
+            padding-bottom: 8px;
+        }
+        .card {
+            background: #141414;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 10px rgba(255,100,145,0.1);
+        }
+        .two-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .person-card {
+            text-align: center;
+        }
+        .person-card img {
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #ff799f;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .person-card h3 {
+            color: #ff88aa;
+            margin-bottom: 6px;
+        }
+        /* 平台链接样式+双击跳转 */
+        .person-card a.platform-link {
+            color: #ff96b3;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .person-card a.platform-link:hover {
+            text-decoration: underline;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .photo-grid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.25s;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .photo-grid img:hover {
+            transform: scale(1.03);
+        }
+        .img-modal {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.92);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .img-modal img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .modal-tip {
+            color:#ffb6c9;
+            text-align:center;
+            margin-top:10px;
+            font-size:13px;
+            opacity:0.8;
+        }
+        .video-box {
+            width: 100%;
+            background: #1c1216;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .video-box h4 {
+            font-size:16px;
+            color:#ff96b3;
+            margin-bottom:8px;
+        }
+        .btn-bilibili {
+            display: inline-block;
+            text-decoration:none;
+            background:#ff799f;
+            color:#000;
+            padding:8px 22px;
+            border-radius:26px;
+            margin-top:6px;
+            transition:0.25s;
+            font-weight:500;
+        }
+        .btn-bilibili:hover {
+            background:#ff5e8c;
+        }
+        .quote {
+            padding: 14px;
+            border-left: 4px solid #ff799f;
+            background: #1a1115;
+            margin: 10px 0;
+            border-radius: 0 8px 0 8px;
+            font-size:15px;
+        }
+        .quote small {
+            color:#ff9fb8;
+            opacity:0.7;
+        }
+        .back-top {
+            position:fixed;
+            bottom:20px;
+            right:15px;
+            z-index:100;
+            background:#ff799f;
+            color:#000;
+            border:none;
+            width:42px;
+            height:42px;
+            border-radius:50%;
+            font-size:16px;
+            box-shadow:0 2px 8px rgba(255,90,130,0.3);
+            cursor:pointer;
+            display:none;
+        }
+        .back-top:hover {
+            background:#ff5e8c;
+        }
+        .submit-form-item {
+            margin-bottom:14px;
+        }
+        .submit-form-item label {
+            display:block;
+            margin-bottom:5px;
+            color:#ff88aa;
+            font-weight:bold;
+        }
+        .submit-form-item input,.submit-form-item textarea {
+            width:100%;
+            padding:9px 11px;
+            border:1px solid #ff6e96;
+            border-radius:7px;
+            font-size:15px;
+            outline:none;
+            background:#111;
+            color:#ffd2e0;
+        }
+        .submit-form-item textarea {
+            min-height:90px;
+            resize:vertical;
+        }
+        .btn-submit {
+            background:#ff799f;
+            color:#000;
+            border:none;
+            padding:9px 24px;
+            border-radius:22px;
+            cursor:pointer;
+            transition:0.25s;
+            font-weight:500;
+        }
+        .btn-submit:hover {
+            background:#ff5e8c;
+        }
+        .clear-local-btn {
+            margin-top:20px;
+            background:#444;
+            color:#ffd2e0;
+        }
+        .clear-local-btn:hover {
+            background:#333;
+        }
+        footer {
+            text-align: center;
+            padding: 18px;
+            background: #181818;
+            color: #ff88aa;
+            margin-top: 40px;
+            font-size:14px;
+        }
+        @media (max-width:768px) {
+            .two-info {
+                grid-template-columns: 1fr;
+            }
+            .person-card img {
+                width: 160px;
+                height: 210px;
+            }
+            .logo {
+                font-size:22px;
+            }
+            .title-h2 {
+                font-size:20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="img-modal" id="imgModal">
+        <div>
+            <img id="modalImg" src="" alt="大图预览">
+            <div class="modal-tip">💡电脑双击图片下载保存｜手机/平板长按保存原图，点击空白关闭弹窗</div>
+        </div>
+    </div>
+    <button class="back-top" id="backTop">↑</button>
+
+    <header>
+        <div class="nav-box">
+            <div class="logo">雯淇 · 徐楚雯 × 叶舒淇</div>
+            <div class="nav-menu">
+                <a href="#story">双人故事</a>
+                <a href="#info">人物介绍</a>
+                <a href="#photo">合照相册</a>
+                <a href="#stage">双人舞台</a>
+                <a href="#pv">PV合集</a>
+                <a href="#live">双人直播</a>
+                <a href="#letter">念信合集</a>
+                <a href="#quote">经典语录</a>
+                <a href="#contribute">素材投稿</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="title-h2">💖 雯淇双人故事</h2>
+        <div class="card" id="story">
+            <p>
+                徐楚雯与叶舒淇，是GNZ48队内公认温柔又长久的双向奔赴，从青涩的练习生时期开始，两人一路陪伴、互相支撑，走过无数个舞台与日夜。
+                <br><br>
+                她们是队友、是搭档，更是彼此成长路上最坚定的依靠。早期共同磨合舞台、一起训练熬夜、互相鼓励撑过低谷，在无数公演、舞台合作、双人unit中，留下无数动容默契瞬间。
+                <br><br>
+                徐楚雯外向开朗温柔包容，总默默照顾细腻敏感的叶舒淇；叶舒淇心思柔软，总能读懂徐楚雯情绪，双向偏爱体贴，是粉丝心中温暖羁绊。
+                <br><br>
+                多年并肩，同台自带氛围感，陪伴是最长情告白
+                <br><br>w室友，w江西，w队友，w天蝎，完颜CP
+                <br><br>猫猫：土豆，豆柴，椰奶，豆奶
+            </p>
+        </div>
+
+        <h2 class="title-h2">✨ 人物简介</h2>
+        <div class="two-info" id="info">
+            <div class="card person-card">
+                <img src="chuwen.jpg" alt="徐楚雯">
+                <h3>徐楚雯</h3>
+                <p>生日：1999-10-26<br>江西南昌人<br>天蝎座<br>昵称：蛙蛙，蠢蠢，雯雯，小翠<br>粉丝名：小刺猬<br>
+                抖音：<a class="platform-link" href="https://v.douyin.com/VM-SeRm_qCI/" target="_blank" rel="noopener noreferrer" ondblclick="window.open(this.href)">香菜味</a>、<a class="platform-link" href="https://v.douyin.com/OW49I17TWkQ/" target="_blank" rel="noopener noreferrer" ondblclick="window.open(this.href)">徐楚雯不睡觉</a><br>
+                B站：<a class="platform-link" href="https://b23.tv/iL6JLCq" target="_blank" rel="noopener noreferrer" ondblclick="window.open(this.href)">真的是徐楚雯</a>
+                </p>
+            </div>
+            <div class="card person-card">
+                <img src="shuqi.jpg" alt="叶舒淇">
+                <h3>叶舒淇</h3>
+                <p>生日：1999-10-25<br>江西赣州人<br>天蝎座<br>昵称：叶子，soki<br>粉丝名：椰子<br>
+                抖音：<a class="platform-link" href="https://v.douyin.com/xfDsHcIhEfI/" target="_blank" rel="noopener noreferrer" ondblclick="window.open(this.href)">Alllc</a>、<a class="platform-link" href="https://v.douyin.com/MxnldW-sb1c/" target="_blank" rel="noopener noreferrer" ondblclick="window.open(this.href)">淇是三点水淇</a><br>
+                B站：<a class="platform-link" href="https://b23.tv/hBr1zvu" target="_blank" rel="noopener noreferrer" ondblclick="window.open(this.href)">sokiO2</a>
+                </p>
+            </div>
+        </div>
+
+        <h2 class="title-h2">📸 雯淇合照相册</h2>
+        <div class="card" id="photo">
+            <div class="photo-grid" id="photoGridWrap">
+                <img src="wq1.jpg" alt="雯淇合照">
+                <img src="wq2.jpg" alt="雯淇合照">
+                <img src="wq3.jpg" alt="雯淇合照">
+                <img src="wq4.jpg" alt="雯淇合照">
+                <img src="wq5.jpg" alt="雯淇合照">
+                <img src="wq6.jpg" alt="雯淇合照">
+                <img src="wq7.jpg" alt="雯淇合照">
+                <img src="wq8.jpg" alt="雯淇合照">
+                <img src="wq9.jpg" alt="雯淇合照">
+                <img src="wq10.jpg" alt="雯淇合照">
+                <img src="wq11.jpg" alt="雯淇合照">
+                <img src="wq12.jpg" alt="雯淇合照">
+                <img src="wq13.jpg" alt="雯淇合照">
+                <img src="wq14.jpg" alt="雯淇合照">
+                <img src="wq15.jpg" alt="雯淇合照">
+                <img src="wq16.jpg" alt="雯淇合照">
+                <img src="wq17.jpg" alt="雯淇合照">
+                <img src="wq18.jpg" alt="雯淇合照">
+                <img src="wq19.jpg" alt="雯淇合照">
+                <img src="wq20.jpg" alt="雯淇合照">
+                <img src="wq21.jpg" alt="雯淇合照">
+                <img src="wq22.jpg" alt="雯淇合照">
+                <img src="wq23.jpg" alt="雯淇合照">
+                <img src="wq24.jpg" alt="雯淇合照">
+                <img src="wq25.jpg" alt="雯淇合照">
+                <img src="wq26.jpg" alt="雯淇合照">
+                <img src="wq27.jpg" alt="雯淇合照">
+                <img src="wq28.jpg" alt="雯淇合照">
+                <img src="wq29.jpg" alt="雯淇合照">
+                <img src="wq30.jpg" alt="雯淇合照">
+                <img src="wq31.jpg" alt="雯淇合照">
+                <img src="wq32.jpg" alt="雯淇合照">
+                <img src="wq33.jpg" alt="雯淇合照">
+                <img src="wq34.jpg" alt="雯淇合照">
+                <img src="wq35.jpg" alt="雯淇合照">
+                <img src="wq36.jpg" alt="雯淇合照">
+                <img src="wq37.jpg" alt="雯淇合照">
+                <img src="wq38.jpg" alt="雯淇合照">
+                <img src="wq39.jpg" alt="雯淇合照">
+                <img src="wq40.jpg" alt="雯淇合照">
+                <img src="wq41.jpg" alt="雯淇合照">
+                <img src="wq42.jpg" alt="雯淇合照">
+                <img src="wq43.jpg" alt="雯淇合照">
+                <img src="wq44.jpg" alt="雯淇合照">
+                <img src="wq46.jpg" alt="雯淇合照">
+                <img src="wq47.jpg" alt="雯淇合照">
+                <img src="wq48.jpg" alt="雯淇合照">
+            </div>
+            <p style="text-align:center;margin-top:16px;color:#ff9fb8;font-size:14px;">💡点击图片放大；电脑双击大图下载；手机平板长按保存原图；图片与网页放同一文件夹即可加载</p>
+        </div>
+
+        <h2 class="title-h2">🎭 雯淇经典双人舞台</h2>
+        <div class="card" id="stage">
+            <div id="stageWrap">
+                <div class="video-box">
+                    <h4>【雯淇】20240510 最佳拍档第二阶段第一场 升温·双机位Focus</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/f17DDgo" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】20240510 最佳拍档第一场 Who Is Your Girl·双机位Focus</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/6N45jc4" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】20240706 最佳拍档决赛 听到请回答·Focus</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/SQaVnBo" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】20240405 启程TeamZ 曼陀罗·Focus</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/f749htO" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】垃圾桶  20260719</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/NtTmriT" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】《花园舞曲》｜叶舒淇《淇·迹》生日minilive</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/cz4DmmG" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】花园舞曲  20260530</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/ZUUWwjm" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】Look Out｜楚门的世界生日公演Focus</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/jnOAbKl" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】Look Out(讯号)  20260530</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/GRvPUW6" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】她梦中的婚礼  20260516</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/HDHfskN" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+            </div>
+            <p style="text-align:center;color:#ff9fb8;margin-top:10px;font-size:14px;">💡所有按钮均可直接跳转对应B站视频</p>
+        </div>
+
+        <h2 class="title-h2">🎬 PV合集</h2>
+        <div class="card" id="pv">
+            <div id="pvWrap">
+                <div class="video-box">
+                    <h4>【雯淇双人pv合集】持续更新中…</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/QYnkjdJ" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+            </div>
+            <p style="text-align:center;color:#ff9fb8;margin-top:10px;font-size:14px;">💡投稿选择【PV】可新增PV视频至本板块</p>
+        </div>
+
+        <h2 class="title-h2">📹 双人直播</h2>
+        <div class="card" id="live">
+            <div id="liveWrap">
+                <div class="video-box">
+                    <h4>【雯淇】20230530心动双人直播双轨全程</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/JQ3hnTf" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】20240405｜双人直播全程</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/GUm1jpo" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>240405徐楚雯叶舒淇双人直播</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/lwI8kYM" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】双人直播：不心动挑战+吃pocky+被fs提醒解释（弹幕版）</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/ZHnRC2h" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】高甜互动双人直播，偷亲揉脸咬人傲娇20240511</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/9umhtTd" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】3.23连麦+合体</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/wMCMfkH" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】叶舒淇生日直播 太幸福了 20251025 GNZ48</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/teoVbXl" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】徐楚雯生日直播完整版 大小乔爆笑连麦 20251026 GNZ48</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/qZwd334" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>GNZ48-徐楚雯_25岁@2024-10-25</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/DGdHvox" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【叶舒淇】今天刚满18岁~ 生日快乐 | 20241025 口袋直播</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/YO5FO6F" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【叶舒淇】公主18岁生日直播！| 20231025 口袋直播</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/djvKYZx" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇】20231026 徐楚雯生日直播</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/vnQ2BVB" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【徐楚雯】20221026生日cut</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/Rs5Gahp" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+            </div>
+            <p style="text-align:center;color:#ff9fb8;margin-top:10px;font-size:14px;">💡投稿选择【双人直播】可新增直播录屏链接</p>
+        </div>
+
+        <!-- 新增念信合集板块（视频卡片样式） -->
+        <h2 class="title-h2">💌 念信合集</h2>
+        <div class="card" id="letter">
+            <div id="letterWrap">
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/dn8AsN7" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/V5DpfGt" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/AH49nYl" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/jMBicHP" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/8dNZ8jL" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/EfG4hK3" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/1MDpoFu" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/KV5T5y5" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/8gRHpDQ" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/ftPHRqH" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+                <div class="video-box">
+                    <h4>【雯淇生日念信/祝福mc合集】</h4>
+                    <a class="btn-bilibili" href="https://b23.tv/VfFuxvL" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>
+                </div>
+            </div>
+            <p style="text-align:center;color:#ff9fb8;margin-top:10px;font-size:14px;">💡投稿选择【念信】可新增念信相关视频链接</p>
+        </div>
+
+        <h2 class="title-h2">💬 雯淇经典语录</h2>
+        <div class="card" id="quote">
+            <div id="quoteWrap">
+                <div class="quote">
+                    <p>❝你对我真的很重要❞</p>
+                </div>
+                <div class="quote">
+                    <p>❝吵架归吵架，从没有想过离开❞</p>
+                </div>
+                <div class="quote">
+                    <p>❝我会漫漫长长的爱你，直到白发苍苍老去的那天❞</p>
+                </div>
+                <div class="quote">
+                    <p>❝想成为你最关心的人，加减乘除都少不了的人❞<br><small>——最佳拍档 · 藏头诗</small></p>
+                </div>
+                <div class="quote">
+                    <p>❝这次我们勇敢一点吧，你也不要再把我推开了好吗。❞</p>
+                </div>
+                <div class="quote">
+                    <p>❝喜欢你对我吵吵闹闹、动手动脚，你老了也是我最可爱的老婆子。❞<br><small>——徐楚雯（叶舒淇生日公演）</small></p>
+                </div>
+                <div class="quote">
+                    <p>❝你今儿也很美儿啊。❞<br>❝因为我今天眼睛里有你啊。❞</p>
+                </div>
+                <div class="quote">
+                    <p>❝我不会轻易的放弃你，慢慢又长长的爱你。❞<br><small>——叶舒淇（徐楚雯生日公演）</small></p>
+                </div>
+                <div class="quote">
+                    <p>❝只是一闭眼一睁眼就是你，四季冷暖目光所及都是你。❞</p>
+                </div>
+                <div class="quote">
+                    <p>❝我会一直陪你很久很久，概率为0❞</p>
+                </div>
+                <div class="quote">
+                    <p>❝我们早就不是普通朋友了。❞</p>
+                </div>
+                <div class="quote">
+                    <p>❝我们会吵架，但吵不散。❞</p>
+                </div>
+            </div>
+        </div>
+
+        <!--素材投稿板块（新增念信类型） -->
+        <h2 class="title-h2">📮素材投稿</h2>
+        <div class="card" id="contribute">
+            <p style="margin-bottom:20px;line-height:1.8;color:#ffd2e0;">
+                投稿类型填写：照片 / 舞台 / PV / 双人直播 / 念信 / 语录<br>
+                照片填图片文件名；舞台/PV/双人直播/念信粘贴B站链接；语录粘贴原文，备注填时间来源。<br>
+                ✅投稿本地保存，刷新不丢失。
+            </p>
+            <div class="submit-form-item">
+                <label>投稿类型（照片 / 舞台 / PV / 双人直播 / 念信 / 语录）</label>
+                <input id="typeInput" type="text" placeholder="照片 / 舞台 / PV / 双人直播 / 念信 / 语录">
+            </div>
+            <div class="submit-form-item">
+                <label>素材内容</label>
+                <textarea id="contentInput" placeholder="照片填图片文件名；舞台/PV/双人直播/念信粘贴B站链接；语录粘贴原文"></textarea>
+            </div>
+            <div class="submit-form-item">
+                <label>备注（来源、时间，选填）</label>
+                <input id="remarkInput" type="text" placeholder="例如：2024生日公演念信视频">
+            </div>
+            <button class="btn-submit" id="submitBtn">保存投稿</button>
+            <br>
+            <button class="btn-submit clear-local-btn" id="clearLocalBtn">清空全部用户投稿</button>
+        </div>
+    </div>
+    <!-- 页脚 -->
+    <footer>
+        雯淇应援网页 | 徐楚雯 × 叶舒淇 双向奔赴 · 岁岁相伴
+    </footer>
+    <script>
+        // 图片下载工具函数
+        function downloadImg(imgSrc, name){
+            const a = document.createElement("a");
+            a.href = imgSrc;
+            a.download = name || "雯淇合照";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+        // 绑定图片单击放大、双击下载
+        function bindAllImageEvent(){
+            const allImages = document.querySelectorAll("#photoGridWrap img, .person-card img");
+            const modalImg = document.getElementById("modalImg");
+            allImages.forEach(img=>{
+                img.onclick = function(){
+                    modalImg.src = this.src;
+                    document.getElementById("imgModal").style.display = 'flex';
+                }
+                img.ondblclick = function(){
+                    downloadImg(this.src, "雯淇_"+this.src);
+                }
+            })
+            modalImg.ondblclick = function(){
+                downloadImg(this.src, "雯淇大图");
+            }
+        }
+
+        // 弹窗空白关闭
+        const imgModal = document.getElementById('imgModal');
+        imgModal.addEventListener('click',(e)=>{
+            if(e.target === imgModal){
+                imgModal.style.display = 'none';
+            }
+        })
+
+        // 回到顶部
+        const backTop = document.getElementById('backTop');
+        window.addEventListener('scroll',()=>{
+            backTop.style.display = window.scrollY>300 ? 'block' : 'none';
+        })
+        backTop.addEventListener('click',()=>{
+            window.scrollTo({top:0,behavior:'smooth'});
+        })
+
+        // 投稿渲染容器
+        const photoGridWrap = document.getElementById("photoGridWrap");
+        const stageWrap = document.getElementById("stageWrap");
+        const pvWrap = document.getElementById("pvWrap");
+        const liveWrap = document.getElementById("liveWrap");
+        const letterWrap = document.getElementById("letterWrap");
+        const quoteWrap = document.getElementById("quoteWrap");
+        const typeInput = document.getElementById('typeInput');
+        const contentInput = document.getElementById('contentInput');
+        const remarkInput = document.getElementById('remarkInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const clearLocalBtn = document.getElementById('clearLocalBtn');
+        const STORAGE_KEY = "wenqi_user_submit";
+
+        function getSubmitData(){
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+        }
+        function saveSubmitData(arr){
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+        }
+        function renderAllUserItems(){
+            // 清空用户新增内容
+            photoGridWrap.querySelectorAll(".user-add").forEach(el=>el.remove());
+            stageWrap.querySelectorAll(".user-add").forEach(el=>el.remove());
+            pvWrap.querySelectorAll(".user-add").forEach(el=>el.remove());
+            liveWrap.querySelectorAll(".user-add").forEach(el=>el.remove());
+            letterWrap.querySelectorAll(".user-add").forEach(el=>el.remove());
+            quoteWrap.querySelectorAll(".user-add").forEach(el=>el.remove());
+
+            const list = getSubmitData();
+            list.forEach(item=>{
+                if(item.type === "照片"){
+                    const imgDom = document.createElement("img");
+                    imgDom.className = "user-add";
+                    imgDom.src = item.content;
+                    imgDom.alt = "用户投稿合照";
+                    photoGridWrap.appendChild(imgDom);
+                    imgDom.onclick = function(){
+                        modalImg.src = this.src;
+                        imgModal.style.display = 'flex';
+                    }
+                    imgDom.ondblclick = function(){
+                        downloadImg(this.src,"用户投稿合照");
+                    }
+                }else if(item.type === "舞台"){
+                    const box = document.createElement("div");
+                    box.className = "video-box user-add";
+                    box.innerHTML = `<h4>${item.remark||"用户投稿舞台"}</h4><a class="btn-bilibili" href="${item.content}" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>`;
+                    stageWrap.appendChild(box);
+                }else if(item.type === "PV"){
+                    const box = document.createElement("div");
+                    box.className = "video-box user-add";
+                    box.innerHTML = `<h4>${item.remark||"用户投稿PV"}</h4><a class="btn-bilibili" href="${item.content}" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>`;
+                    pvWrap.appendChild(box);
+                }else if(item.type === "双人直播"){
+                    const box = document.createElement("div");
+                    box.className = "video-box user-add";
+                    box.innerHTML = `<h4>${item.remark||"用户投稿双人直播"}</h4><a class="btn-bilibili" href="${item.content}" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>`;
+                    liveWrap.appendChild(box);
+                }else if(item.type === "念信"){
+                    const box = document.createElement("div");
+                    box.className = "video-box user-add";
+                    box.innerHTML = `<h4>${item.remark||"用户投稿念信视频"}</h4><a class="btn-bilibili" href="${item.content}" target="_blank" rel="noopener noreferrer">▶ 前往B站观看</a>`;
+                    letterWrap.appendChild(box);
+                }else if(item.type === "语录"){
+                    const q = document.createElement("div");
+                    q.className = "quote user-add";
+                    q.innerHTML = `<p>❝${item.content}❞${item.remark?`<small>——${item.remark}</small>`:""}`;
+                    quoteWrap.appendChild(q);
+                }
+            });
+            bindAllImageEvent();
+        }
+        // 提交投稿
+        submitBtn.addEventListener("click",()=>{
+            const type = typeInput.value.trim();
+            const content = contentInput.value.trim();
+            const remark = remarkInput.value.trim();
+            if(!type||!content){
+                alert("请填写投稿类型和素材内容！");
+                return;
+            }
+            const allowType = ["照片","舞台","PV","双人直播","念信","语录"];
+            if(!allowType.includes(type)){
+                alert('类型仅支持：照片 / 舞台 / PV / 双人直播 / 念信 / 语录');
+                return;
+            }
+            const arr = getSubmitData();
+            arr.push({type,content,remark});
+            saveSubmitData(arr);
+            renderAllUserItems();
+            typeInput.value="";
+            contentInput.value="";
+            remarkInput.value="";
+            alert("✅投稿保存成功，已展示到对应板块");
+        })
+        // 清空投稿
+        clearLocalBtn.addEventListener("click",()=>{
+            if(confirm("⚠️确定清空所有用户投稿？原始内置舞台、PV、直播、念信、语录不会删除！")){
+                localStorage.removeItem(STORAGE_KEY);
+                renderAllUserItems();
+            }
+        })
+        // 页面加载初始化
+        window.addEventListener("DOMContentLoaded",()=>{
+            renderAllUserItems();
+        })
+    </script>
+</body>
+</html>
